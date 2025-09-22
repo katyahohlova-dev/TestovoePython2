@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_simple_books" name="Simple Books" sequence="10"/>
+    <menuitem id="menu_books_list" name="Books List" parent="menu_simple_books" action="action_simple_book" sequence="10"/>
+</odoo>

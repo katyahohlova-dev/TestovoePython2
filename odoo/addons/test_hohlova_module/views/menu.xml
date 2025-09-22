@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_main" name="Список накладных" sequence="10"/>
+    <menuitem id="menu_invoice" name="Накладные" parent="menu_main" action="action_test_hohlova_invoice" sequence="10"/>
+    <menuitem id="menu_specification" name="Спецификации" parent="menu_main" action="action_test_hohlova_specification" sequence="20"/>
+</odoo>

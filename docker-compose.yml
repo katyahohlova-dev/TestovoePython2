@@ -1,0 +1,52 @@
+version: '3'
+services:
+  odoo:
+    image: odoo:18.0
+    container_name: sl-odoo-18
+    depends_on: 
+      - db 
+    ports:
+      - "8069:8069"
+    tty: true
+    environment:
+      - HOST=postgres-container-sl-odoo
+      - USER=odoo 
+      - PASSWORD=odoo18@2024
+    volumes:
+      - ./odoo/addons:/mnt/extra-addons
+      - ./odoo/config:/etc/odoo
+      - odoo_log:/var/log/odoo/
+      - odoo_data:/var/lib/odoo
+
+  db:
+    image: postgres:16
+    container_name: postgres-container-sl-odoo
+    user: root
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo18@2024
+      - POSTGRES_DB=postgres
+      - PGDATA=/var/lib/postgresql/data/pgdata 
+    volumes:
+      - pgdata:/var/lib/postgresql/data/pgdata
+    ports:
+      - 5432:5432
+    expose:
+      - '5432'
+    restart: always
+
+  pgadmin:
+    image: dpage/pgadmin4:latest 
+    container_name: pgadmin4
+    restart: always
+    ports:
+      - "8080:80"
+    environment: 
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com 
+      PGADMIN_DEFAULT_PASSWORD: Passw0rd
+    
+volumes:
+  odoo_data:
+  pgdata:
+  odoo_log:
+ 

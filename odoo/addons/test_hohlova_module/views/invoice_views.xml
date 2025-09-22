@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Форма накладной -->
+    <record id="view_test_hohlova_invoice_form" model="ir.ui.view">
+        <field name="name">test.hohlova.invoice.form</field>
+        <field name="model">test.hohlova.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Invoice">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="stockroom_warehouse"/>
+                        </group>
+                        <group>
+                            <field name="summ_document"/>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <field name="specification_ids" readonly="0">
+                        <list>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="price"/>
+                            <field name="sum"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Список накладных -->
+    <record id="view_test_hohlova_invoice_list" model="ir.ui.view">
+        <field name="name">test.hohlova.invoice.list</field>
+        <field name="model">test.hohlova.invoice</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id"/>
+                <field name="summ_document"/>
+                <field name="stockroom_warehouse"/>
+                <field name="date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Действие -->
+    <record id="action_test_hohlova_invoice" model="ir.actions.act_window">
+        <field name="name">Test Hohlova Invoice</field>
+        <field name="res_model">test.hohlova.invoice</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
